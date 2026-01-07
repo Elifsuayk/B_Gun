@@ -1,0 +1,15 @@
+Web sitemde 
+Tablo kullanımı
+Form kullanımı
+Ses (arka plan müziği – kontrol edilebilir)
+Video (yerel video oynatıcı)
+Fotoğraf (menü ve tanıtım görselleri)
+Responsive tasarım
+Sepete ekleme / çıkarma etkileşimi (interaction)
+Semantik HTML etiketleri (header, nav, section, main, footer)
+Çok sayfalı site yapısı (Anasayfa, Menü, Soslar, Hakkımızda, İletişim)
+SEO uyumlu başlık ve meta kullanımı
+Hamburger menü (mobil navigasyon)
+Sayfa yüklendiğinde animasyonlu hero alanı
+kullandım.
+

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>B'Gün – İletişim</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sunny: #ffd24a;
+        --orange: #ff7a2f;
+        --green: #3ac37d;
+        --purple: #8c5cf6;
+        --bg: #fff9f2;
+        --muted: #6b6b6b;
+        --card: #ffffff;
+        --lamp-shade: #ffe3c2;
+        --lamp-accent: #ffb8b8;
+        --lamp-light: #fff7d1;
+        --cord: #7b7b7b;
+        --btn: #ff7a2f;
+        --text: #3a2f2a;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      /* Genel */
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: #222;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Navbar */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        background: var(--sunny);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 4px solid var(--orange);
+      }
+
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background-color: #ff7a2f; /* turuncu ton */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(255, 123, 47, 0.25);
+      }
+
+      .logo img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        filter: brightness(0) invert(1); /* ikonu beyazlaştırır */
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .brand-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--orange);
+        letter-spacing: 1px;
+        line-height: 1.1;
+      }
+
+      .brand-subtitle {
+        font-size: 0.95rem;
+        color: #b86b1b;
+        font-weight: 500;
+        margin-top: 2px;
+        letter-spacing: 0.2px;
+      }
+
+      nav {
+        display: flex;
+        gap: 8px;
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        background: #fff;
+        color: var(--orange);
+        border-color: var(--orange);
+        text-decoration: none;
+      }
+
+      /* --- LAYOUT --- */
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 80px);
+        gap: 60px;
+        padding: 40px 0;
+        position: relative; /* eklendi */
+        z-index: 2; /* eklendi: video'nın altında kalmak için */
+      }
+      @media (max-width: 900px) {
+        .container {
+          flex-direction: column;
+          gap: 40px;
+          padding: 24px 0;
+        }
+
+        .brand-text {
+          display: none;
+        }
+
+        header {
+          padding: 12px 20px;
+        }
+
+        .brand-title {
+          font-size: 1.2rem;
+        }
+
+        .brand-subtitle {
+          font-size: 0.8rem;
+        }
+
+        nav {
+          gap: 6px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-btn {
+          padding: 6px 8px;
+          font-size: 0.9rem;
+        }
+
+        .contact-form {
+          padding: 24px;
+        }
+
+        .contact-form h2 {
+          font-size: 1.8rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+          font-size: 1rem;
+        }
+
+        .contact-info {
+          padding: 24px;
+        }
+
+        .contact-info h2 {
+          font-size: 1.8rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+        }
+
+        .container {
+          gap: 30px;
+          padding: 20px 0;
+        }
+
+        .contact-form {
+          padding: 20px;
+        }
+
+        .contact-form h2 {
+          font-size: 1.6rem;
+        }
+
+        .contact-info {
+          padding: 20px;
+        }
+
+        .contact-info h2 {
+          font-size: 1.6rem;
+        }
+
+        .lamp {
+          width: 120px;
+          height: 220px;
+          margin-left: 20px;
+        }
+
+        .shade {
+          width: 120px;
+          height: 75px;
+        }
+
+        .face {
+          font-size: 18px;
+          top: 28px;
+        }
+
+        .stem {
+          height: 80px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          gap: 20px;
+          padding: 16px 0;
+        }
+
+        header {
+          padding: 10px 15px;
+        }
+
+        .logo {
+          width: 48px;
+          height: 48px;
+        }
+
+        .logo img {
+          width: 28px;
+          height: 28px;
+        }
+
+        .nav-btn {
+          font-size: 0.75rem;
+          padding: 5px 6px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 8px;
+          align-items: center;
+        }
+
+        .contact-form {
+          padding: 16px;
+        }
+
+        .contact-form h2 {
+          font-size: 1.4rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+          font-size: 0.95rem;
+        }
+
+        .contact-info {
+          padding: 16px;
+        }
+
+        .contact-info h2 {
+          font-size: 1.4rem;
+        }
+
+        .contact-info p {
+          font-size: 0.9rem;
+        }
+
+        .lamp {
+          width: 100px;
+          height: 180px;
+          margin-left: 10px;
+        }
+
+        .shade {
+          width: 100px;
+          height: 60px;
+        }
+
+        .face {
+          font-size: 16px;
+          top: 24px;
+        }
+
+        .stem {
+          height: 60px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header {
+          padding: 8px 12px;
+        }
+
+        .logo {
+          width: 44px;
+          height: 44px;
+        }
+
+        .logo img {
+          width: 24px;
+          height: 24px;
+        }
+
+        nav {
+          gap: 4px;
+        }
+
+        .nav-btn {
+          font-size: 0.7rem;
+          padding: 4px 5px;
+        }
+
+        .container {
+          gap: 16px;
+          padding: 12px 0;
+        }
+
+        .contact-form {
+          padding: 12px;
+        }
+
+        .contact-form h2 {
+          font-size: 1.2rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+          font-size: 0.9rem;
+        }
+
+        .contact-info {
+          padding: 12px;
+        }
+
+        .contact-info h2 {
+          font-size: 1.2rem;
+        }
+
+        .contact-info p {
+          font-size: 0.85rem;
+        }
+
+        .lamp {
+          width: 80px;
+          height: 140px;
+          margin-left: 5px;
+        }
+
+        .shade {
+          width: 80px;
+          height: 45px;
+        }
+
+        .face {
+          font-size: 14px;
+          top: 20px;
+        }
+
+        .stem {
+          height: 40px;
+        }
+      }
+
+      /* --- LAMP --- */
+      .lamp {
+        position: relative;
+        width: 140px;
+        height: 260px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: 0.3s ease;
+        margin-left: 40px;
+      }
+      .shade {
+        width: 140px;
+        height: 90px;
+        background: var(--lamp-shade);
+        border-radius: 70px 70px 15px 15px;
+        box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 2;
+      }
+      .face {
+        position: absolute;
+        top: 32px;
+        width: 100%;
+        text-align: center;
+        color: #5b4646;
+        font-size: 20px;
+      }
+      .face::before {
+        content: "◕‿◕";
+      }
+      .stem {
+        width: 12px;
+        height: 100px;
+        background: linear-gradient(#ccc, #999);
+        z-index: 1;
+      }
+      .base {
+        width: 100px;
+        height: 12px;
+        border-radius: 50px;
+        background: linear-gradient(#bbb, #999);
+        margin-top: 6px;
+      }
+      .light {
+        position: absolute;
+        top: 80px;
+        width: 260px;
+        height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(255, 255, 204, 0.5) 0%,
+          rgba(255, 255, 204, 0.1) 60%,
+          transparent 80%
+        );
+        filter: blur(15px);
+        opacity: 1;
+        transition: opacity 0.4s ease;
+        z-index: 0;
+      }
+      .off .light {
+        opacity: 0;
+      }
+      .off .shade {
+        background: #ffe3c2;
+        filter: grayscale(0.3) brightness(0.93);
+      }
+      .off .face::before {
+        content: "◕︵◕";
+      }
+
+      /* --- CORD --- */
+      .cord {
+        position: absolute;
+        top: 0;
+        right: -40px;
+        width: 2px;
+        height: 150px;
+        background: var(--cord);
+        transform-origin: top;
+        animation: idle 2s ease-in-out infinite alternate;
+      }
+      @keyframes idle {
+        0% {
+          transform: rotate(2deg);
+        }
+        100% {
+          transform: rotate(-2deg);
+        }
+      }
+      .knob {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--lamp-accent);
+        position: absolute;
+        bottom: 0;
+        left: -11px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        cursor: grab;
+        transition: transform 0.2s ease;
+      }
+      .knob:active {
+        cursor: grabbing;
+      }
+
+      /* --- LOGIN PANEL --- */
+      .login {
+        background: var(--card);
+        padding: 32px 28px;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 270px;
+        text-align: center;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        border: 2px solid var(--sunny);
+        margin-right: 40px;
+      }
+      .login.off {
+        opacity: 0;
+        transform: translateY(20px);
+        pointer-events: none;
+      }
+      .login h2 {
+        color: var(--orange);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .login input {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ffe3c2;
+        outline: none;
+        background: #fff9f2;
+        color: #222;
+        font-size: 1rem;
+      }
+      .login input:focus {
+        border-color: var(--orange);
+      }
+      .login input[type="search"] {
+        min-height: 80px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        font-size: 1.1rem;
+      }
+      .login button {
+        background: var(--orange);
+        border: none;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-size: 1rem;
+      }
+      .login button:hover {
+        background: #ff9a4a;
+      }
+
+      /* Background video */
+      #bg-video {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        /* container yüksekliğini JS ile ayarlamaya izin ver; default tüm ekranı kapla */
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* aspect ratio korunur, kapsayan alanda net görünür */
+        z-index: 1; /* içerik üzerinde olmaması için düşük z-index */
+        pointer-events: none; /* form ve düğmeler tıklanabilir kalsın */
+        filter: none; /* efektleri kaldır, daha net görüntü */
+        opacity: 1;
+        transform: translateZ(0); /* GPU hızlandırma denemesi */
+        will-change: transform;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="images/logo.png" alt="B'Gün Logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">B'Gün</span>
+          <span class="brand-subtitle">Butik Bowl ve Gün Tabağı</span>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-btn" href="index.html">Anasayfa</a>
+        <a class="nav-btn" href="Menu.html">Menü</a>
+        <a class="nav-btn" href="Sauces.html">Soslarımız</a>
+        <a class="nav-btn" href="AboutUs.html">Hakkımızda</a>
+        <a class="nav-btn" href="HappyNewYear.html">Mutlu Yıllar</a>
+        <a class="nav-btn" href="ContactUs.html">İletişim</a>
+      </nav>
+    </header>
+
+    <!-- Background video (videos/bg.mp4 yolunu güncelleyin) -->
+    <video id="bg-video" autoplay muted loop playsinline>
+      <source src="images/pembe_bv.mp4" type="video/mp4" />
+    </video>
+
+    <div class="container">
+      <div class="login" id="login">
+        <h2>Bize Ulaşın</h2>
+        <input type="text" placeholder="İsim" />
+        <input type="text" placeholder="Soyisim" />
+        <input type="tel" placeholder="Telefon Numarası" />
+        <input type="email" placeholder="E-mail" />
+        <input type="search" placeholder="Konu..." />
+        <button>Gönder</button>
+      </div>
+      <div class="lamp on" id="lamp">
+        <div class="light"></div>
+        <div class="shade">
+          <div class="face"></div>
+        </div>
+        <div class="stem"></div>
+        <div class="base"></div>
+        <div class="cord" id="cord">
+          <div class="knob" id="knob"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const lamp = document.getElementById("lamp");
+      const knob = document.getElementById("knob");
+      const login = document.getElementById("login");
+      const cord = document.getElementById("cord");
+
+      let startY = 0;
+      let pulling = false;
+      let lampOn = true;
+
+      knob.addEventListener("pointerdown", (e) => {
+        pulling = true;
+        startY = e.clientY;
+
+        try {
+          knob.setPointerCapture(e.pointerId);
+        } catch (err) {}
+        document.addEventListener("pointermove", moveKnob);
+        document.addEventListener("pointerup", releaseKnob);
+        document.addEventListener("pointercancel", releaseKnob);
+      });
+
+      function moveKnob(e) {
+        if (!pulling) return;
+        let dist = e.clientY - startY;
+        if (dist < 0) dist = 0;
+        if (dist > 120) dist = 120;
+        knob.style.transform = `translateY(${dist}px)`;
+        cord.style.height = 150 + dist + "px";
+      }
+
+      function releaseKnob(e) {
+        if (!pulling) return;
+        pulling = false;
+
+        let dist = 0;
+        if (e && typeof e.clientY === "number") {
+          dist = e.clientY - startY;
+        }
+
+        knob.style.transition = "transform 0.3s ease";
+        cord.style.transition = "height 0.3s ease";
+        knob.style.transform = "translateY(0)";
+        cord.style.height = "150px";
+
+        try {
+          if (e && typeof e.pointerId === "number") {
+            knob.releasePointerCapture(e.pointerId);
+          }
+        } catch (err) {}
+
+        document.removeEventListener("pointermove", moveKnob);
+        document.removeEventListener("pointerup", releaseKnob);
+        document.removeEventListener("pointercancel", releaseKnob);
+
+        setTimeout(() => {
+          knob.style.transition = "";
+          cord.style.transition = "";
+        }, 300);
+
+        if (dist > 50) {
+          toggleLamp();
+        }
+      }
+
+      function toggleLamp() {
+        lampOn = !lampOn;
+        lamp.classList.toggle("off", !lampOn);
+        login.classList.toggle("off", !lampOn);
+
+        cord.animate(
+          [
+            { transform: "rotate(0deg)" },
+            { transform: "rotate(8deg)" },
+            { transform: "rotate(-6deg)" },
+            { transform: "rotate(4deg)" },
+            { transform: "rotate(0deg)" },
+          ],
+          { duration: 600, easing: "ease-out" }
+        );
+      }
+    </script>
+
+    <script>
+      // Video'yu header/footer yüksekliğine göre konumlandır
+      (function () {
+        const bg = document.getElementById("bg-video");
+        const header = document.querySelector("header");
+        const footer = document.querySelector("footer");
+
+        function positionBg() {
+          // header yüksekliğini sabit al (scrollY eklenmiyor)
+          const headerHeight = header ? header.offsetHeight : 0;
+          let bottomOffset = 0;
+
+          if (footer) {
+            const footerRect = footer.getBoundingClientRect();
+            const footerTopViewport = footerRect.top;
+            bottomOffset = Math.max(0, window.innerHeight - footerTopViewport);
+            footer.style.zIndex = 11;
+            footer.style.position = footer.style.position || "relative";
+          }
+
+          bg.style.top = headerHeight + "px";
+          bg.style.bottom = bottomOffset + "px";
+        }
+
+        window.addEventListener("load", positionBg);
+        window.addEventListener("resize", positionBg);
+        window.addEventListener("scroll", positionBg);
+      })();
+    </script>
+  </body>
+</html>

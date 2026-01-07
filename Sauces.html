@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B'Gün Soslar</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sunny: #ffd24a;
+        --orange: #ff7a2f;
+        --bg: #fff9f2;
+        --card: #fff;
+      }
+
+      /* Genel */
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: #222;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Navbar (Aynı Kod) */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        background: var(--sunny);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 4px solid var(--orange);
+      }
+
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background-color: #ff7a2f; /* turuncu ton */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(255, 123, 47, 0.25);
+      }
+
+      .logo img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        filter: brightness(0) invert(1); /* ikonu beyazlaştırır */
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .brand-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--orange);
+        letter-spacing: 1px;
+        line-height: 1.1;
+      }
+
+      .brand-subtitle {
+        font-size: 0.95rem;
+        color: #b86b1b;
+        font-weight: 500;
+        margin-top: 2px;
+        letter-spacing: 0.2px;
+      }
+
+      nav {
+        display: flex;
+        gap: 8px;
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        background: #fff;
+        color: var(--orange);
+        border-color: var(--orange);
+        text-decoration: none;
+      }
+
+      /* İçerik Bölümleri için Genel Stil (Menü.html'den alındı) */
+      .sauce-section {
+        padding: 48px 0 32px 0;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .sauce-section h2 {
+        color: var(--orange);
+        font-size: 2.1rem;
+        font-weight: 700;
+        text-align: left;
+        margin-bottom: 24px;
+        margin-top: 40px;
+        letter-spacing: 1px;
+        padding-left: 28px; /* Kenar boşluğu eklemek için */
+      }
+
+      /* SOS GRID STİLLERİ (Menü.html'deki menu-grid yapısı kullanıldı) */
+      .sauce-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 32px;
+        margin-bottom: 24px;
+        padding: 0 28px; /* Kenar boşluğu eklemek için */
+      }
+
+      .sauce-item {
+        background: var(--card);
+        border-radius: 22px;
+        box-shadow: 0 4px 16px rgba(255, 123, 47, 0.08);
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 18px;
+        text-align: center;
+      }
+
+      .sauce-item:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 8px 24px rgba(255, 123, 47, 0.18);
+      }
+
+      .sauce-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: contain;
+        background: #fff9f2;
+        border-bottom: 1px solid #ffe3c2;
+      }
+
+      .sauce-info {
+        padding: 18px 16px 0 16px;
+        flex: 1;
+      }
+
+      .sauce-info h3 {
+        color: var(--orange);
+        margin-bottom: 4px;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .sauce-info p {
+        font-size: 1rem;
+        color: #444;
+        margin: 0;
+      }
+      /* Yatay Sos Banner Alanı */
+      .sauce-banner {
+        margin: 0 28px 40px 28px;
+        background: var(--card);
+        border-radius: 26px;
+        box-shadow: 0 6px 22px rgba(255, 123, 47, 0.12);
+        overflow: hidden;
+      }
+
+      .sauce-banner img {
+  width: 100%;
+  height: 580px;
+  object-fit: cover;   /* kutuyu TAM doldurur */
+  object-position: center;
+}
+
+
+      /* Sos Açıklama Alanları */
+      .sauce-descriptions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+        gap: 20px;
+        padding: 26px 40px; /* artırıldı: sağa ve sola genişletir */
+        background: #fff;
+      }
+
+      .sauce-desc {
+        background: #fff9f2;
+        border-radius: 18px;
+        padding: 18px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(255, 123, 47, 0.08);
+      }
+
+      .sauce-desc h4 {
+        color: var(--orange);
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+
+      .sauce-desc p {
+        font-size: 0.95rem;
+        color: #444;
+        margin: 0;
+      }
+
+
+      /* Video Bölümü Stilleri */
+      .video-section {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .video-section h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--orange);
+        margin-bottom: 20px;
+      }
+
+      .video-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%; /* 16:9 oranı (yükseklik/genişlik * 100) */
+        height: 0;
+        overflow: hidden;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        background: #000;
+      }
+
+      .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      /* Footer (Aynı Kod) */
+      footer {
+        background: #fff1e6;
+        color: #ff7b39;
+        text-align: center;
+        padding: 18px 0 12px 0;
+        font-weight: 600;
+        border-top: 1px solid #ffd5ba;
+        margin-top: 40px;
+      }
+
+      footer a {
+        color: #ff7b39;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        width: 100%;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsiveness Adjustments */
+      @media (max-width: 900px) {
+        .sauce-section {
+          padding: 24px 0 16px 0;
+        }
+
+        .sauce-grid {
+          gap: 18px;
+          padding: 0 18px;
+        }
+
+        .brand-text {
+          display: none;
+        }
+
+        header {
+          padding: 12px 20px;
+        }
+
+        .brand-title {
+          font-size: 1.2rem;
+        }
+
+        .brand-subtitle {
+          font-size: 0.8rem;
+        }
+
+        nav {
+          gap: 6px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-btn {
+          padding: 6px 8px;
+          font-size: 0.9rem;
+        }
+
+        .sauce-item h3 {
+          font-size: 1.1rem;
+        }
+
+        .sauce-item p {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+        }
+
+        .sauce-section {
+          padding: 20px 0 12px 0;
+        }
+
+        .sauce-grid {
+          gap: 16px;
+          padding: 0 16px;
+        }
+
+        .sauce-item {
+          padding: 16px;
+        }
+
+        .sauce-item h3 {
+          font-size: 1rem;
+        }
+
+        .sauce-item p {
+          font-size: 0.85rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .sauce-section h2 {
+          font-size: 1.3rem;
+          padding-left: 18px;
+        }
+
+        header {
+          padding: 10px 15px;
+        }
+
+        .logo {
+          width: 48px;
+          height: 48px;
+        }
+
+        .logo img {
+          width: 28px;
+          height: 28px;
+        }
+
+        .brand-title {
+          font-size: 1.1rem;
+        }
+
+        .brand-subtitle {
+          display: none;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 8px;
+          align-items: center;
+        }
+
+        .nav-btn {
+          padding: 5px 6px;
+          font-size: 0.75rem;
+        }
+
+        .sauce-grid {
+          gap: 12px;
+          padding: 0 12px;
+        }
+
+        .sauce-item {
+          padding: 12px;
+        }
+
+        .sauce-item h3 {
+          font-size: 0.95rem;
+        }
+
+        .sauce-item p {
+          font-size: 0.8rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header {
+          padding: 8px 12px;
+        }
+
+        .logo {
+          width: 44px;
+          height: 44px;
+        }
+
+        .logo img {
+          width: 24px;
+          height: 24px;
+        }
+
+        nav {
+          gap: 4px;
+        }
+
+        .nav-btn {
+          font-size: 0.7rem;
+          padding: 4px 5px;
+        }
+
+        .sauce-section {
+          padding: 16px 0 8px 0;
+        }
+
+        .sauce-section h2 {
+          font-size: 1.2rem;
+          padding-left: 12px;
+        }
+
+        .sauce-grid {
+          gap: 10px;
+          padding: 0 10px;
+        }
+
+        .sauce-item {
+          padding: 10px;
+        }
+
+        .sauce-item h3 {
+          font-size: 0.9rem;
+        }
+
+        .sauce-item p {
+          font-size: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="images/logo.png" alt="B'Gün Logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">B'Gün</span>
+          <span class="brand-subtitle">Butik Bowl ve Gün Tabağı</span>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-btn" href="index.html">Anasayfa</a>
+        <a class="nav-btn" href="Menu.html">Menü</a>
+        <a class="nav-btn" href="Sauges.html" style="background: #fff; color: var(--orange); border-color: var(--orange);">Soslarımız</a> 
+        <a class="nav-btn" href="AboutUs.html">Hakkımızda</a>
+        <a class="nav-btn" href="HappyNewYear.html">Mutlu Yıllar</a>
+        <a class="nav-btn" href="ContactUs.html">İletişim</a>
+    </header>
+
+    <main>
+      <section class="sauce-section" id="soslar">
+        <h2>Soslarımız</h2>
+
+<div class="sauce-banner">
+  <!-- YATAY SOS FOTOĞRAFI -->
+  <img src="images/Aioli.png" alt="B'Gün Özel Sosları" />
+
+  <!-- SOS AÇIKLAMALARI -->
+  <div class="sauce-descriptions">
+    <div class="sauce-desc">
+      <h4>Sriracha</h4>
+      <p>Fermente biberlerle hazırlanan, dengeli acı ve hafif tatlı aromaya sahip özel sos.</p>
+    </div>
+
+    <div class="sauce-desc">
+      <h4>Ballı Hardal</h4>
+      <p>Hardalın keskinliği ile balın tatlılığını buluşturan yumuşak ve aromatik lezzet.</p>
+    </div>
+
+    <div class="sauce-desc">
+      <h4>Sarımsaklı Aioli</h4>
+      <p>Zeytinyağı ve taze sarımsakla hazırlanan, yoğun ve kremamsı bir klasik.</p>
+    </div>
+
+    <div class="sauce-desc">
+      <h4>Otlu Aioli</h4>
+      <p>Taze yeşilliklerle zenginleştirilmiş, ferah ve hafif aromalı aioli sos.</p>
+    </div>
+
+    <div class="sauce-desc">
+      <h4>Hardallı Aioli</h4>
+      <p>Aioli’nin yumuşak dokusunu hardalın karakteristik tadıyla buluşturur.</p>
+    </div>
+
+    <div class="sauce-desc">
+      <h4>Chipotle</h4>
+      <p>Füme jalapeño biberlerinden gelen isli aroma ve orta seviye acılık.</p>
+    </div>
+  </div>
+</div>
+
+
+
+     
+
+      <section class="video-section">
+        <h2>Soslarımızı Hazırlama Süreci</h2>
+        <div class="video-container">
+          <video 
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+            controls
+            autoplay
+            muted
+          >
+            <source src="images/sos.mp4" type="video/mp4" />
+            Tarayıcınız video oynatmayı desteklemiyor.
+          </video>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="https://www.linkedin.com/in/elif-su-ay%C4%B1k-1481212a5/" target="_blank">
+        © 2025 B'Gün — Renklerle Doyurucu Günler
+      </a>
+    </footer>
+
+    <script>
+      
+
+      document.addEventListener("DOMContentLoaded", () => {
+        console.log("Soslarımız sayfası başarıyla yüklendi.");
+        // Burada ekleyeceğiniz tüm JS kodu, diğer HTML ve CSS kodları gibi çalışacaktır.
+      });
+    </script>
+  </body>
+</html>

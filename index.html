@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B'Gün Menü</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sunny: #ffd24a;
+        --orange: #ff7a2f;
+        --orange-dark: #e66015;
+        --bg: #fff9f2;
+        --card: #fff;
+        --text-dark: #222;
+        --text-light: #666;
+      }
+
+      /* Genel */
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      /* Navbar (Dokunulmadı) */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        background: var(--sunny);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 4px solid var(--orange);
+      }
+
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background-color: #ff7a2f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(255, 123, 47, 0.25);
+      }
+
+      .logo img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .brand-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--orange);
+        letter-spacing: 1px;
+        line-height: 1.1;
+      }
+
+      .brand-subtitle {
+        font-size: 0.95rem;
+        color: #b86b1b;
+        font-weight: 500;
+        margin-top: 2px;
+        letter-spacing: 0.2px;
+      }
+
+      nav {
+        display: flex;
+        gap: 8px;
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        background: #fff;
+        color: var(--orange);
+        border-color: var(--orange);
+        text-decoration: none;
+      }
+
+      /* Hero Section - BÜYÜTÜLDÜ */
+      .hero {
+        display: grid;
+        /* Görsel kutusuna daha fazla yer verildi: 400px -> 500px */
+        grid-template-columns: 1fr 500px;
+        gap: 40px;
+        align-items: center;
+        padding: 60px 6%;
+        min-height: 80vh;
+      }
+      .hero-left h1 {
+        font-size: 48px;
+        line-height: 1.1;
+        color: var(--orange);
+        margin-bottom: 20px;
+      }
+      .hero-left p {
+        color: var(--text-light);
+        margin: 0 0 30px 0;
+        font-size: 18px;
+        line-height: 1.6;
+        max-width: 600px;
+      }
+
+      .cta-button {
+        background-color: var(--orange);
+        color: white;
+        padding: 15px 32px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 122, 47, 0.3);
+        transition: transform 0.2s, background 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .cta-button:hover {
+        background-color: var(--orange-dark);
+        transform: translateY(-2px);
+      }
+
+      .hero-right {
+        width: 100%;
+        /* Kutu yüksekliği büyütüldü: 400px -> 550px */
+        height: 550px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(255, 122, 47, 0.1);
+        overflow: hidden;
+        position: relative;
+      }
+      .hero-right img {
+        /* Resim boyutu artırıldı: 90% -> 95% */
+        width: 95%;
+        height: 95%;
+        object-fit: cover; /* Resmi kutuyu daha iyi doldurması için cover yaptım. */
+      }
+
+      /* Features Section */
+      .features {
+        padding: 60px 6%;
+        background-color: #fff;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        color: var(--orange);
+        margin-bottom: 10px;
+      }
+      .section-desc {
+        color: var(--text-light);
+        margin-bottom: 50px;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background: var(--bg);
+        padding: 30px;
+        border-radius: 20px;
+        transition: transform 0.3s;
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+      .feature-icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+        display: inline-block;
+      }
+      .feature-card h3 {
+        color: var(--text-dark);
+        margin-bottom: 10px;
+      }
+      .feature-card p {
+        color: var(--text-light);
+        font-size: 0.9rem;
+      }
+
+      /* Popular Menu Section */
+      .popular-menu {
+        padding: 80px 6%;
+        background: var(--bg);
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .menu-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .menu-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .menu-img-box {
+        height: 220px;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .menu-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .menu-card:hover .menu-img-box img {
+        transform: scale(1.05);
+      }
+
+      .menu-info {
+        padding: 24px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+      }
+      .menu-title {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--text-dark);
+      }
+      .menu-price {
+        color: var(--orange);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+      .menu-desc {
+        font-size: 0.9rem;
+        color: var(--text-light);
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+      .add-btn {
+        margin-top: auto;
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--orange);
+        background: transparent;
+        color: var(--orange);
+        font-weight: 600;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .add-btn:hover {
+        background: var(--orange);
+        color: white;
+      }
+
+      /* Banner Section */
+      .promo-banner {
+        margin: 60px 6%;
+        background: linear-gradient(135deg, #ffd24a 0%, #ff7a2f 100%);
+        border-radius: 30px;
+        padding: 60px;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+      .promo-banner h2 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 2;
+      }
+      .promo-banner p {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        opacity: 0.9;
+        position: relative;
+        z-index: 2;
+      }
+      .promo-btn {
+        background: white;
+        color: var(--orange);
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Footer */
+      footer {
+        padding: 40px 6%;
+        background: #fff3e6;
+        text-align: center;
+        color: var(--orange);
+        font-weight: 600;
+        margin-top: auto;
+      }
+      footer a {
+        text-decoration: none;
+        color: #ff7b39;
+        font-weight: 600;
+        display: inline-block;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+      /* Video Section */
+      .video-section {
+        padding: 80px 6%;
+        background: var(--bg);
+        text-align: center;
+      }
+
+      .video-wrapper {
+        margin: 40px auto 0 auto;
+        max-width: 800px;
+        width: 100%;
+        background: #fff;
+        border-radius: 20px;
+        padding: 10px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+      }
+
+      .video-wrapper iframe {
+        width: 100%;
+        height: 450px;
+        border-radius: 16px;
+      }
+
+      @media (max-width: 700px) {
+        .video-wrapper iframe {
+          height: 220px;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 40px;
+        }
+
+        .hero-right {
+          height: 400px;
+          margin: 0 auto;
+          width: 100%;
+          max-width: 500px;
+          order: -1; /* Hero resmini üste al */
+        }
+
+        .hero-left h1 {
+          font-size: 32px;
+          margin-bottom: 16px;
+        }
+
+        .hero-left p {
+          font-size: 1rem;
+          margin-bottom: 24px;
+        }
+
+        .cta-button {
+          padding: 12px 24px;
+          font-size: 1rem;
+        }
+
+        .brand-text {
+          display: none;
+        } /* Mobilde sadece logo */
+
+        header {
+          padding: 12px 20px;
+        }
+
+        .brand-title {
+          font-size: 1.2rem;
+        }
+
+        .brand-subtitle {
+          font-size: 0.8rem;
+        }
+
+        nav {
+          gap: 6px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-btn {
+          padding: 6px 8px;
+          font-size: 0.9rem;
+        }
+
+        .features-grid {
+          gap: 24px;
+        }
+
+        .feature-item h3 {
+          font-size: 1.1rem;
+        }
+
+        .menu-preview h2 {
+          font-size: 1.8rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+        }
+
+        .hero-left h1 {
+          font-size: 28px;
+        }
+
+        .hero-left p {
+          font-size: 0.95rem;
+        }
+
+        .hero-right {
+          height: 350px;
+          max-width: 450px;
+        }
+
+        .features-grid {
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 20px;
+        }
+
+        .feature-item {
+          padding: 20px;
+        }
+
+        .feature-item h3 {
+          font-size: 1rem;
+        }
+
+        .feature-item p {
+          font-size: 0.9rem;
+        }
+
+        .menu-grid {
+          gap: 16px;
+        }
+
+        .menu-item h3 {
+          font-size: 1rem;
+        }
+
+        .menu-item p {
+          font-size: 0.85rem;
+        }
+
+        .video-section h2 {
+          font-size: 1.6rem;
+        }
+
+        .video-wrapper iframe {
+          height: 250px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .features-grid,
+        .menu-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .hero-left h1 {
+          font-size: 24px;
+        }
+
+        .hero-left p {
+          font-size: 0.9rem;
+        }
+
+        .hero-right {
+          height: 300px;
+          max-width: 400px;
+        }
+
+        .cta-button {
+          padding: 10px 20px;
+          font-size: 0.95rem;
+        }
+
+        header {
+          padding: 10px 15px;
+        }
+
+        .logo {
+          width: 48px;
+          height: 48px;
+        }
+
+        .logo img {
+          width: 28px;
+          height: 28px;
+        }
+
+        .nav-btn {
+          font-size: 0.75rem;
+          padding: 5px 6px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 8px;
+          align-items: center;
+        }
+
+        .feature-item {
+          padding: 16px;
+        }
+
+        .feature-item h3 {
+          font-size: 0.95rem;
+        }
+
+        .menu-preview h2 {
+          font-size: 1.4rem;
+        }
+
+        .menu-item h3 {
+          font-size: 0.95rem;
+        }
+
+        .video-section h2 {
+          font-size: 1.4rem;
+        }
+
+        .video-wrapper iframe {
+          height: 200px;
+        }
+
+        .footer-content {
+          flex-direction: column;
+          gap: 16px;
+          text-align: center;
+        }
+
+        .footer-section h3 {
+          font-size: 1.1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero {
+          padding: 40px 20px;
+          gap: 30px;
+        }
+
+        .hero-left h1 {
+          font-size: 22px;
+        }
+
+        .hero-left p {
+          font-size: 0.85rem;
+        }
+
+        .hero-right {
+          height: 250px;
+          max-width: 350px;
+        }
+
+        .cta-button {
+          padding: 8px 16px;
+          font-size: 0.9rem;
+        }
+
+        header {
+          padding: 8px 12px;
+        }
+
+        .logo {
+          width: 44px;
+          height: 44px;
+        }
+
+        .logo img {
+          width: 24px;
+          height: 24px;
+        }
+
+        nav {
+          gap: 4px;
+        }
+
+        .nav-btn {
+          font-size: 0.7rem;
+          padding: 4px 5px;
+        }
+
+        .features-section {
+          padding: 40px 20px;
+        }
+
+        .features-grid {
+          gap: 12px;
+        }
+
+        .feature-item {
+          padding: 12px;
+        }
+
+        .menu-preview {
+          padding: 40px 20px;
+        }
+
+        .menu-grid {
+          gap: 12px;
+        }
+
+        .menu-item {
+          padding: 12px;
+        }
+
+        .video-section {
+          padding: 40px 20px;
+        }
+
+        .video-wrapper iframe {
+          height: 180px;
+        }
+
+        footer {
+          padding: 20px 15px;
+        }
+
+        .footer-section h3 {
+          font-size: 1rem;
+        }
+
+        .footer-section p {
+          font-size: 0.85rem;
+        }
+      }
+
+      /* Animation Helper Classes */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      #musicToggle {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        width: 60px;
+        height: 60px;
+        background: var(--orange);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(255, 122, 47, 0.4);
+        z-index: 999;
+        transition: transform 0.25s ease, background 0.25s ease;
+      }
+
+      #musicToggle:hover {
+        transform: scale(1.12);
+        background: var(--orange-dark);
+      }
+
+      #musicIcon {
+        pointer-events: none;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio id="bgMusic" loop>
+      <source src="LifeWillBe.mp3" type="audio/mp3" />
+    </audio>
+
+    <div id="musicToggle">
+      <span id="musicIcon">▶</span>
+    </div>
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="images/logo.png" alt="Logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">B'Gün</span>
+          <span class="brand-subtitle">Butik Bowl ve Gün Tabağı</span>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-btn" href="index.html">Anasayfa</a>
+        <a class="nav-btn" href="Menu.html">Menü</a>
+        <a class="nav-btn" href="Sauces.html">Soslarımız</a>
+        <a class="nav-btn" href="AboutUs.html">Hakkımızda</a>
+        <a class="nav-btn" href="HappyNewYear.html">Mutlu Yıllar</a>
+        <a class="nav-btn" href="ContactUs.html">İletişim</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left" id="heroLeft">
+          <h1>Her gün taze,<br />renkli ve doyurucu tabaklar</h1>
+          <p>
+            B’Gün’e hoş geldin! Bizim kültürümüzde “gün” demek paylaşmak,
+            muhabbet etmek demek. Biz de bu sıcak geleneği batının renkli bowl
+            tabaklarıyla buluşturduk. Enerji dolu bir öğün seni bekliyor.
+          </p>
+          <a href="Menu.html" class="cta-button">Siparişi Başlat &rarr;</a>
+        </div>
+        <div class="hero-right" id="heroRight">
+          <img src="images/yeni.jpg" alt="Lezzetli Bowl Tabağı" />
+        </div>
+      </section>
+
+      <section class="features reveal">
+        <h2 class="section-title">Neden B'Gün?</h2>
+        <p class="section-desc">
+          Sadece karın doyurmak değil, iyi hissetmek için.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">🌿</span>
+            <h3>Daima Taze</h3>
+            <p>
+              Sabah halden, öğlen tabağına. Tüm yeşilliklerimiz ve sebzelerimiz
+              günlük temin edilir.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3>Hızlı ve Pratik</h3>
+            <p>
+              Zamanın değerli. Kendi tabağını oluştur veya favori menülerimizden
+              seç, 15 dakikada hazır.
+            </p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🧡</span>
+            <h3>Anne Eli Değmiş Gibi</h3>
+            <p>
+              Endüstriyel tatlar yok. Soslarımız ve karışımlarımız kendi
+              mutfağımızda, katkısız hazırlanır.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="popular-menu reveal">
+        <div style="text-align: center">
+          <h2 class="section-title">Çok Sevilenler</h2>
+          <p class="section-desc">
+            Müdavimlerimizin favori seçimlerine göz at.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-card">
+            <div class="menu-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Green Bowl"
+              />
+            </div>
+            <div class="menu-info">
+              <div class="menu-header">
+                <span class="menu-title">Green Power Bowl</span>
+                <span class="menu-price">240₺</span>
+              </div>
+              <p class="menu-desc">
+                Avokado, edamame, kinoa, taze ıspanak ve özel yeşil sos ile
+                enerji deposu.
+              </p>
+              <button class="add-btn">Sepete Ekle</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div class="menu-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Protein Bowl"
+              />
+            </div>
+            <div class="menu-info">
+              <div class="menu-header">
+                <span class="menu-title">Protein Gün Tabağı</span>
+                <span class="menu-price">280₺</span>
+              </div>
+              <p class="menu-desc">
+                Izgara tavuk, siyah pirinç, haşlanmış yumurta ve humus
+                eşliğinde.
+              </p>
+              <button class="add-btn">Sepete Ekle</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div class="menu-img-box">
+              <img
+                src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Vegan Bowl"
+              />
+            </div>
+            <div class="menu-info">
+              <div class="menu-header">
+                <span class="menu-title">Renkli Vegan</span>
+                <span class="menu-price">220₺</span>
+              </div>
+              <p class="menu-desc">
+                Falafel topları, mor lahana, havuç tarator ve tahin soslu efsane
+                lezzet.
+              </p>
+              <button class="add-btn">Sepete Ekle</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="video-section reveal">
+        <h2 class="section-title">Hazırlık Aşaması</h2>
+        <p class="section-desc">
+          Tabağınızın mutfağımızda nasıl hazırlandığını izleyin.
+        </p>
+
+        <div class="video-wrapper">
+          <video
+            width="100%"
+            height="450"
+            controls
+            autoplay
+            muted
+            style="border-radius: 16px"
+          >
+            <source src="images/video1.mp4" type="video/mp4" />
+            Tarayıcınız video oynatmayı desteklemiyor.
+          </video>
+        </div>
+      </section>
+
+      <section class="promo-banner reveal">
+        <h2>İlk Siparişine Özel %15 İndirim!</h2>
+        <p>B'Gün lezzetleriyle tanışman için güzel bir bahanemiz var.</p>
+        <a href="#" class="promo-btn">Kodu Al: MERHABA15</a>
+      </section>
+    </main>
+
+    <footer>
+      <a
+        href="https://www.linkedin.com/in/elif-su-ay%C4%B1k-1481212a5/"
+        target="_blank"
+      >
+        © 2025 B'Gün — Renklerle Doyurucu Günler
+      </a>
+    </footer>
+
+    <script>
+      // --- Müzik Butonu ---
+      const musicBtn = document.getElementById("musicToggle");
+      const music = document.getElementById("bgMusic");
+      const musicIcon = document.getElementById("musicIcon");
+
+      let isPlaying = false;
+
+      musicBtn.addEventListener("click", () => {
+        if (!isPlaying) {
+          music.play();
+          isPlaying = true;
+          musicIcon.textContent = "⏸"; // durdurma ikonu
+        } else {
+          music.pause();
+          isPlaying = false;
+          musicIcon.textContent = "▶"; // oynatma ikonu
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        // Hero Animasyonu (Mevcut Kodun)
+        const left = document.getElementById("heroLeft");
+        const right = document.getElementById("heroRight");
+
+        // Başlangıç durumları
+        left.style.opacity = 0;
+        right.style.opacity = 0;
+        left.style.transform = "translateY(40px)";
+        right.style.transform = "scale(0.95) translateX(20px)";
+
+        // Geçiş tanımları
+        left.style.transition = "all 1s cubic-bezier(.6,.2,.2,1)";
+        right.style.transition = "all 1s cubic-bezier(.6,.2,.2,1)";
+
+        setTimeout(() => {
+          left.style.opacity = 1;
+          left.style.transform = "translateY(0)";
+          right.style.opacity = 1;
+          right.style.transform = "scale(1) translateX(0)";
+        }, 200);
+
+        // Scroll Animasyonları (Yeni Kod)
+        const reveals = document.querySelectorAll(".reveal");
+
+        const revealOnScroll = () => {
+          const windowHeight = window.innerHeight;
+          const elementVisible = 100;
+
+          reveals.forEach((reveal) => {
+            const elementTop = reveal.getBoundingClientRect().top;
+            if (elementTop < windowHeight - elementVisible) {
+              reveal.classList.add("active");
+            }
+          });
+        };
+
+        window.addEventListener("scroll", revealOnScroll);
+        // Sayfa yüklendiğinde de bir kere kontrol et (hero altı hemen görünüyorsa)
+        revealOnScroll();
+      });
+    </script>
+  </body>
+</html>

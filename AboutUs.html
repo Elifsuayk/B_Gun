@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B'Gün - Kurumsal Hikayemiz</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --sunny: #ffd24a;
+        --orange: #ff7a2f;
+        --orange-dark: #e66015;
+        --bg: #fff9f2;
+        --card: #fff;
+        --text-dark: #222;
+        --text-light: #666;
+        --text-muted: #888;
+      }
+
+      /* Genel */
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      /* Navbar (Aynen Korundu) */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 28px;
+        background: var(--sunny);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 4px solid var(--orange);
+      }
+
+      .brand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background-color: #ff7a2f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(255, 123, 47, 0.25);
+      }
+
+      .logo img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .brand-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--orange);
+        letter-spacing: 1px;
+        line-height: 1.1;
+      }
+
+      .brand-subtitle {
+        font-size: 0.95rem;
+        color: #b86b1b;
+        font-weight: 500;
+        margin-top: 2px;
+        letter-spacing: 0.2px;
+      }
+
+      nav {
+        display: flex;
+        gap: 8px;
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+        display: inline-block;
+      }
+
+      .nav-btn:hover,
+      .nav-btn.active {
+        background: #fff;
+        color: var(--orange);
+        border-color: var(--orange);
+        text-decoration: none;
+      }
+      .nav-btn.active {
+        /* Hakkımızda sayfası için aktif buton stili */
+        background: var(--orange);
+        color: white;
+        border-color: var(--orange);
+      }
+
+      /* Ortak Kullanım Stilleri */
+      .section-padding {
+        padding: 80px 6%;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        color: var(--orange);
+        margin-bottom: 15px;
+        font-weight: 800;
+      }
+      .section-subtitle {
+        color: var(--orange-dark);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .section-desc {
+        color: var(--text-light);
+        margin-bottom: 50px;
+        font-size: 1.1rem;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.7;
+      }
+
+      /* Hakkımızda Hero */
+      .about-hero {
+        padding: 80px 6% 60px;
+        background: var(--card);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 50px;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+      }
+
+      .hero-grid h1 {
+        font-size: 3.2rem;
+        color: var(--orange-dark);
+        margin-bottom: 20px;
+        font-weight: 800;
+      }
+
+      .hero-grid p {
+        color: var(--text-dark);
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 25px;
+      }
+
+      .hero-image-box {
+        height: 450px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+      .hero-image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Kurucu Mesajı */
+      .founder-message {
+        background: #fff3e6;
+        padding: 60px 6%;
+        border-top: 5px solid var(--sunny);
+      }
+      .message-box {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px;
+        border-radius: 20px;
+        background: var(--card);
+        box-shadow: 0 10px 30px rgba(255, 122, 47, 0.1);
+      }
+      .message-box blockquote {
+        font-size: 1.3rem;
+        font-style: italic;
+        color: var(--text-dark);
+        line-height: 1.8;
+        border-left: 5px solid var(--orange);
+        padding-left: 20px;
+        margin: 0 0 20px 0;
+      }
+      .message-box footer {
+        padding: 0;
+        background: transparent;
+        text-align: right;
+        font-weight: 700;
+        color: var(--orange-dark);
+        font-size: 1rem;
+      }
+
+      /* İşleyiş Prensipleri (Workflow) */
+      .principles-section {
+        background: var(--bg);
+      }
+      .principle-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        margin-top: 50px;
+      }
+      .step-card {
+        text-align: center;
+        padding: 20px;
+        border-radius: 15px;
+        background: var(--card);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        position: relative;
+      }
+      .step-card h3 {
+        font-size: 1.1rem;
+        color: var(--orange-dark);
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .step-icon {
+        font-size: 30px;
+        color: var(--sunny);
+        margin-bottom: 10px;
+        display: block;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        line-height: 60px;
+        background: var(--orange);
+        color: white;
+        margin: 0 auto 15px;
+      }
+
+      .step-number {
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--orange);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-weight: 800;
+        line-height: 30px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        border: 2px solid var(--card);
+      }
+      .step-card p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      /* Sosyal Sorumluluk */
+      .responsibility-section {
+        background: var(--card);
+        border-top: 1px solid #f0f0f0;
+      }
+      .responsibility-content {
+        display: flex;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+      }
+      .responsibility-content div {
+        flex: 1;
+      }
+      .responsibility-content h2 {
+        color: var(--orange-dark);
+        margin-bottom: 20px;
+      }
+      .responsibility-content ul {
+        list-style: none;
+        padding: 0;
+      }
+      .responsibility-content ul li {
+        margin-bottom: 15px;
+        font-size: 1rem;
+        color: var(--text-dark);
+      }
+      .responsibility-content ul li i {
+        color: var(--orange);
+        margin-right: 10px;
+        font-size: 1.1rem;
+      }
+
+      /* CTA Bölümü */
+      .cta-section {
+        background: var(--sunny);
+        padding: 40px 6%;
+        text-align: center;
+      }
+      .cta-section h3 {
+        color: var(--orange-dark);
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+      .cta-button {
+        background-color: var(--orange-dark);
+        color: white;
+        padding: 15px 32px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(230, 96, 21, 0.4);
+        transition: transform 0.2s, background 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .cta-button:hover {
+        background-color: #c95111;
+        transform: translateY(-2px);
+      }
+
+      /* Footer */
+      footer {
+        padding: 40px 6%;
+        background: #fff3e6;
+        text-align: center;
+        color: var(--orange);
+        font-weight: 600;
+        margin-top: auto;
+      }
+      footer a {
+        text-decoration: none;
+        color: #ff7b39;
+        font-weight: 600;
+        display: inline-block;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero-grid,
+        .principle-steps,
+        .responsibility-content {
+          grid-template-columns: 1fr;
+          display: block;
+        }
+
+        .hero-grid {
+          text-align: center;
+        }
+
+        .hero-image-box {
+          margin-top: 30px;
+          height: 350px;
+        }
+
+        .hero-grid h1 {
+          font-size: 2.5rem;
+        }
+
+        .responsibility-content {
+          flex-direction: column;
+        }
+
+        .responsibility-content div {
+          margin-bottom: 30px;
+        }
+
+        .brand-text {
+          display: none;
+        }
+
+        header {
+          padding: 12px 20px;
+        }
+
+        .brand-title {
+          font-size: 1.2rem;
+        }
+
+        .brand-subtitle {
+          font-size: 0.8rem;
+        }
+
+        nav {
+          gap: 6px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav-btn {
+          padding: 6px 8px;
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+        }
+
+        .hero-grid h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero-image-box {
+          height: 300px;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+        }
+
+        .principle-steps {
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 20px;
+        }
+
+        .step-item {
+          padding: 16px;
+        }
+
+        .step-item h3 {
+          font-size: 1rem;
+        }
+
+        .step-item p {
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .principle-steps {
+          grid-template-columns: repeat(2, 1fr);
+          display: grid;
+          gap: 16px;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .hero-grid h1 {
+          font-size: 2rem;
+        }
+
+        .hero-image-box {
+          height: 250px;
+        }
+
+        header {
+          padding: 10px 15px;
+        }
+
+        .logo {
+          width: 48px;
+          height: 48px;
+        }
+
+        .logo img {
+          width: 28px;
+          height: 28px;
+        }
+
+        .nav-btn {
+          font-size: 0.75rem;
+          padding: 5px 6px;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 8px;
+          align-items: center;
+        }
+
+        .step-item {
+          padding: 12px;
+        }
+
+        .step-item h3 {
+          font-size: 0.95rem;
+        }
+
+        .about-hero {
+          padding: 40px 20px;
+        }
+
+        .principles-section {
+          padding: 40px 20px;
+        }
+
+        .responsibility-section {
+          padding: 40px 20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header {
+          padding: 8px 12px;
+        }
+
+        .logo {
+          width: 44px;
+          height: 44px;
+        }
+
+        .logo img {
+          width: 24px;
+          height: 24px;
+        }
+
+        nav {
+          gap: 4px;
+        }
+
+        .nav-btn {
+          font-size: 0.7rem;
+          padding: 4px 5px;
+        }
+
+        .hero-grid h1 {
+          font-size: 1.8rem;
+        }
+
+        .hero-image-box {
+          height: 200px;
+        }
+
+        .section-title {
+          font-size: 1.6rem;
+        }
+
+        .principle-steps {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .step-item {
+          padding: 10px;
+        }
+
+        .step-item h3 {
+          font-size: 0.9rem;
+        }
+
+        .step-item p {
+          font-size: 0.85rem;
+        }
+
+        .about-hero {
+          padding: 30px 15px;
+        }
+
+        .principles-section {
+          padding: 30px 15px;
+        }
+
+        .responsibility-section {
+          padding: 30px 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="images/logo.png" alt="B'Gün Logo" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">B'Gün</span>
+          <span class="brand-subtitle">Butik Bowl ve Gün Tabağı</span>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-btn" href="index.html">Anasayfa</a>
+        <a class="nav-btn" href="Menu.html">Menü</a>
+        <a class="nav-btn" href="Sauces.html">Soslarımız</a>
+        <a class="nav-btn" href="AboutUs.html">Hakkımızda</a>
+        <a class="nav-btn" href="HappyNewYear.html">Mutlu Yıllar</a>
+        <a class="nav-btn" href="ContactUs.html">İletişim</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="about-hero">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="section-subtitle">KURUMSAL HİKAYE</span>
+            <h1>Lezzeti, Sağlığı ve Paylaşımı Yeniden Tanımlıyoruz.</h1>
+            <p>
+              B'Gün, 2024 yılında, geleneksel Türk misafirperverliğini ve
+              Batı'nın besleyici 'bowl' konseptini bir araya getirme vizyonuyla
+              doğdu. Markamızın özünde, yemeğin sadece bir ihtiyaç değil, aynı
+              zamanda güne değer katan keyifli bir deneyim olduğu inancı yatar.
+            </p>
+            <p>
+              Amacımız, her gün taze, yerel ve mevsimsel ürünlerle hazırlanan,
+              estetik ve doyurucu tabaklar sunarak, hızlı şehir hayatında
+              sağlıklı beslenmeyi kolaylaştırmaktır. Bizim için her gün, güzel
+              bir gün; ve bu günü sizinle paylaşmaktan gurur duyuyoruz.
+            </p>
+          </div>
+          <div class="hero-image-box">
+            <img
+              src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Mutfak ve profesyonel aşçı"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="founder-message">
+        <div class="message-box">
+          <blockquote>
+            "B'Gün'ü kurarken en büyük ilham kaynağımız, annelerimizin gün
+            toplantılarındaki o samimi, bolluk ve paylaşım dolu sofralardı. Bu
+            kültürü alıp, modern yaşamın ihtiyaç duyduğu hızlı ve sağlıklı
+            yapıyla birleştirdik. Her bir tabağımızda bu sıcaklığı hissetmeniz
+            için çalışıyoruz."
+          </blockquote>
+          <footer>— Elif Su Ayık, Kurucu Şef</footer>
+        </div>
+      </section>
+
+      <section class="principles-section section-padding text-center">
+        <span class="section-subtitle">ÖZEL YAKLAŞIMIMIZ</span>
+        <h2 class="section-title">B'Gün Kalite Döngüsü</h2>
+        <p class="section-desc">
+          Tüm tabaklarımız, kaliteden ödün vermeyen, titizlikle oluşturulmuş
+          dört aşamalı süreçten geçerek sizlere ulaşır.
+        </p>
+
+        <div class="principle-steps">
+          <div class="step-card">
+            <span class="step-number">1</span>
+            <i class="step-icon fas fa-leaf"></i>
+            <h3>Mevsimsel Tedarik</h3>
+            <p>
+              Sadece yerel ve mevsiminde yetişen, birinci sınıf, taze ürünleri
+              doğrudan çiftçilerden temin ederiz.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">2</span>
+            <i class="step-icon fas fa-utensils"></i>
+            <h3>Hazırlık & Formül</h3>
+            <p>
+              Tüm soslar ve karışımlar katkısız olarak kendi mutfağımızda, gizli
+              tariflerle günlük hazırlanır.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">3</span>
+            <i class="step-icon fas fa-palette"></i>
+            <h3>Sanatsal Sunum</h3>
+            <p>
+              Her bowl, besin dengesi ve estetik uyum gözetilerek bir araya
+              getirilir. Önce gözler doyar.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-number">4</span>
+            <i class="step-icon fas fa-shipping-fast"></i>
+            <h3>Hızlı Teslimat</h3>
+            <p>
+              Tabakların tazeliğini koruyacak özel ambalajlarla en kısa sürede
+              kapınıza ulaştırılır.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="responsibility-section section-padding">
+        <div class="responsibility-content">
+          <div>
+            <img
+              src="https://gca.com/application/files/8717/1136/7737/GCA-Cam-Kutuphanesi-Surdurulebilir_Ambalajin_Cam_Zamani.png"
+              alt="Sürdürülebilirlik ve çevre dostu ambalaj"
+              style="
+                width: 100%;
+                height: auto;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+              "
+            />
+          </div>
+          <div>
+            <span class="section-subtitle">SÜRDÜRÜLEBİLİRLİK</span>
+            <h2 class="section-title">Yeşil ve Sorumlu Bir Mutfak</h2>
+            <p style="color: var(--text-light)">
+              B'Gün olarak sadece tabaklarımızda değil, gezegenimize olan
+              sorumluluğumuzda da renkli olmayı hedefliyoruz. Gıda atığını
+              azaltmak, çevre dostu ambalajlar kullanmak ve yerel ekonomiyi
+              desteklemek temel taahhütlerimizdir.
+            </p>
+            <ul>
+              <li>
+                <i class="fas fa-check-circle"></i> %100 Biyobozunur Ambalaj
+                Kullanımı
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Yerel Üreticilerle Uzun
+                Vadeli Ortaklık
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> "Sıfır Atık" Mutfak
+                Prensipleri
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Yemek Bağışı Programları ile
+                Topluma Katkı
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <h3>B'Gün Ailesine Katılın, Lezzet Dolu Günlere Başlayın!</h3>
+        <a href="ContactUs.html" class="cta-button"
+          >Ekibimizle Tanışın veya İletişime Geçin</a
+        >
+      </section>
+    </main>
+
+    <footer>
+      <a
+        href="https://www.linkedin.com/in/elif-su-ay%C4%B1k-1481212a5/"
+        target="_blank"
+      >
+        © 2025 B'Gün — Renklerle Doyurucu Günler
+      </a>
+    </footer>
+  </body>
+</html>
